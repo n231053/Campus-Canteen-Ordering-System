@@ -1,0 +1,31 @@
+
+body{
+    background-color: #e48a8a;
+    color: white;
+}
+.features {
+    display: flex;
+    gap: 25px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    position: sticky;
+    border-radius: 50px ;
+
+   
+}
+
+.navButton {
+    background: #ffffff;
+    color: rgb(0, 0, 0);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    text-decoration: none;
+}

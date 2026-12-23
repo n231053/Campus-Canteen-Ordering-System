@@ -59,7 +59,7 @@ function functionDeclaration() {
 
 // 2. Function Expression (GST)
 function functionExpression() {
-    const calculateGST = function(amount) {
+    const calculateGST = function (amount) {
         return amount * 0.05;
     };
     let result = calculateGST(cPrice * cQuantity);
@@ -75,14 +75,14 @@ function arrowFunction() {
 
 // 4. Anonymous Function (Callback)
 function anonymousFunction() {
-    setTimeout(function() {
+    setTimeout(function () {
         console.log("Anonymous Callback Executed");
     }, 1000);
 }
 
 // 5. Immediately Invoked Function Expression (IIFE)
 function initializeApp() {
-    (function() {
+    (function () {
         console.log("Canteen Application Initialized");
     })();
 }
@@ -105,31 +105,31 @@ welcomeMessage();
 // 1. Mouse Events
 let mouseArea = document.getElementById("mouseArea");
 
-mouseArea.addEventListener("click", function() {
+mouseArea.addEventListener("click", function () {
     console.log("Mouse Clicked");
 });
 
-mouseArea.addEventListener("dblclick", function() {
+mouseArea.addEventListener("dblclick", function () {
     console.log("Double Clicked");
 });
 
-mouseArea.addEventListener("mouseover", function() {
+mouseArea.addEventListener("mouseover", function () {
     console.log("Mouse Over");
 });
 
-mouseArea.addEventListener("mouseout", function() {
+mouseArea.addEventListener("mouseout", function () {
     console.log("Mouse Out");
 });
 
-mouseArea.addEventListener("mousedown", function() {
+mouseArea.addEventListener("mousedown", function () {
     console.log("Mouse Down");
 });
 
-mouseArea.addEventListener("mouseup", function() {
+mouseArea.addEventListener("mouseup", function () {
     console.log("Mouse Up");
 });
 
-mouseArea.addEventListener("mousemove", function() {
+mouseArea.addEventListener("mousemove", function () {
     console.log("Mouse Moving");
 });
 
@@ -140,11 +140,11 @@ function testMouseEvents() {
 // 2. Keyboard Events
 let keyboardInput = document.getElementById("keyboardInput");
 
-keyboardInput.addEventListener("keydown", function(event) {
+keyboardInput.addEventListener("keydown", function (event) {
     console.log("Key Down:", event.key);
 });
 
-keyboardInput.addEventListener("keyup", function(event) {
+keyboardInput.addEventListener("keyup", function (event) {
     console.log("Key Up:", event.key);
 });
 
@@ -157,30 +157,30 @@ let form = document.getElementById("demoForm");
 let customerInput = document.getElementById("customerInput");
 let course = document.getElementById("course");
 
-form.addEventListener("submit", function(event) {
+form.addEventListener("submit", function (event) {
     event.preventDefault();
     console.log("Form Submitted");
     console.log("Customer:", customerInput.value);
     console.log("Selected Course:", course.value);
 });
 
-customerInput.addEventListener("input", function() {
+customerInput.addEventListener("input", function () {
     console.log("Input Event:", customerInput.value);
 });
 
-customerInput.addEventListener("change", function() {
+customerInput.addEventListener("change", function () {
     console.log("Change Event:", customerInput.value);
 });
 
-customerInput.addEventListener("focus", function() {
+customerInput.addEventListener("focus", function () {
     console.log("Focus Event");
 });
 
-customerInput.addEventListener("blur", function() {
+customerInput.addEventListener("blur", function () {
     console.log("Blur Event");
 });
 
-course.addEventListener("change", function() {
+course.addEventListener("change", function () {
     console.log("Course Changed:", course.value);
 });
 
@@ -189,19 +189,19 @@ function testFormEvents() {
 }
 
 // 4. Window and Document Events
-window.addEventListener("load", function() {
+window.addEventListener("load", function () {
     console.log("Window Loaded");
 });
 
-document.addEventListener("DOMContentLoaded", function() {
+document.addEventListener("DOMContentLoaded", function () {
     console.log("DOM Content Loaded");
 });
 
-window.addEventListener("resize", function() {
+window.addEventListener("resize", function () {
     console.log("Window Resized");
 });
 
-window.addEventListener("scroll", function() {
+window.addEventListener("scroll", function () {
     console.log("Window Scrolled");
 });
 

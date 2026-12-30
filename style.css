@@ -6,6 +6,16 @@ body {
     padding: 15px;
 }
 
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
 .navbar {
     padding: 12px;
     text-align: center;
@@ -24,7 +34,7 @@ body {
 }
 
 .brand-logo {
-    height: 34px;
+    height: 100px;
     width: auto;
     object-fit: contain;
     display: block;
@@ -52,8 +62,15 @@ body {
 .navButton:hover { background-color: #1e293b; }
 
 .hero {
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
     text-align: center;
-    padding: 30px 20px;
+    padding: 35px 20px;
+    background: linear-gradient(rgba(11, 14, 20, 0.12), rgba(11, 14, 20, 0.72)),
+                url("assets/bosss.jpg") 54% 12% / cover no-repeat;
 }
 
 #heroText {
@@ -124,8 +141,6 @@ section {
     align-self: flex-start;
     max-height: calc(100vh - 30px);
     overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: #2b323d transparent;
 }
 
 .sidebar-column section,
@@ -203,7 +218,10 @@ input {
 .card-media::after {
     content: "";
     position: absolute;
-    inset: 45% 0 0 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 55%;
     background: linear-gradient(to bottom, transparent, #12161d);
     pointer-events: none;
 }
@@ -221,14 +239,17 @@ input {
 
 .badge.veg,
 .badge.non-veg {
-    width: 18px;
-    height: 18px;
+    box-sizing: border-box;
+    width: 22px;
+    height: 22px;
     padding: 0;
-    background-color: rgba(18, 22, 29, 0.85);
+    background-color: #ffffff;
     border: 2px solid #16a34a;
+    border-radius: 4px;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
 }
 
 .badge.non-veg { border-color: #dc2626; }
@@ -236,8 +257,8 @@ input {
 .badge.veg::after,
 .badge.non-veg::after {
     content: "";
-    width: 8px;
-    height: 8px;
+    width: 10px;
+    height: 10px;
     border-radius: 50%;
     background-color: #16a34a;
 }

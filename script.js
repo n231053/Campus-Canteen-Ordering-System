@@ -1,4 +1,4 @@
-const CANTEEN_NAME = "RGUKT Campus Canteen";
+const CANTEEN_NAME = "SALAAR Campus Canteen";
 let cartList = [];
 
 document.getElementById("searchFood").addEventListener("input", function() {
@@ -6,16 +6,26 @@ document.getElementById("searchFood").addEventListener("input", function() {
     let cards = document.querySelectorAll(".food-card");
 
     for (let i = 0; i < cards.length; i++) {
-        let match = cards[i].dataset.name.includes(query);
-        cards[i].style.display = match ? "block" : "none";
+        let name = cards[i].getAttribute("data-name");
+        if (name.includes(query)) {
+            cards[i].style.display = "block";
+        } else {
+            cards[i].style.display = "none";
+        }
     }
 });
 
 function addToCart(name, price) {
-    let item = cartList.find(function(x) { return x.name === name; });
-    if (item) {
-        item.quantity += 1;
-    } else {
+    let found = false;
+    for (let i = 0; i < cartList.length; i++) {
+        if (cartList[i].name === name) {
+            cartList[i].quantity += 1;
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
         cartList.push({ name: name, price: price, quantity: 1 });
     }
     updateCart();
@@ -23,7 +33,9 @@ function addToCart(name, price) {
 
 function changeQuantity(index, change) {
     cartList[index].quantity += change;
-    if (cartList[index].quantity <= 0) cartList.splice(index, 1);
+    if (cartList[index].quantity <= 0) {
+        cartList.splice(index, 1);
+    }
     updateCart();
 }
 
@@ -51,6 +63,7 @@ function updateCart() {
             let itemTotal = item.price * item.quantity;
             subtotal += itemTotal;
             totalItems += item.quantity;
+
             html += "<div class='cart-row'>" +
                 "<span><strong>" + item.name + "</strong> (₹" + item.price + " × " + item.quantity + ") = ₹" + itemTotal + "</span>" +
                 "<div>" +
@@ -77,20 +90,29 @@ document.getElementById("cartButton").addEventListener("click", function() {
 });
 
 function placeOrder() {
-    if (cartList.length === 0) return alert("Your cart is empty! Please add items first.");
+    if (cartList.length === 0) {
+        alert("Your cart is empty! Please add items first.");
+        return;
+    }
 
     let finalAmount = document.getElementById("finalAmount").innerText;
-    if (!confirm("Confirm your order? Final Bill: ₹" + finalAmount)) return;
+    let ok = confirm("Confirm your order? Final Bill: ₹" + finalAmount);
+    if (!ok) {
+        return;
+    }
 
     let customer = prompt("Enter your name to complete the order:");
-    if (!customer) return alert("Order cancelled: Customer name is required.");
+    if (!customer) {
+        alert("Order cancelled: Customer name is required.");
+        return;
+    }
 
     let token = Math.floor(Math.random() * 900) + 100;
     let receipt = document.getElementById("orderReceipt");
     receipt.style.display = "block";
     receipt.innerHTML = "<h4>Order Confirmed! Token #" + token + "</h4>" +
         "<p>Customer: <strong>" + customer + "</strong> | Total Paid: <strong>₹" + finalAmount + "</strong></p>" +
-        "<p>Please collect your order at the RGUKT Canteen counter.</p>";
+        "<p>Please collect your order at the SALAAR Canteen counter.</p>";
 
     alert("Thank you, " + customer + "! Your order (Token #" + token + ") of ₹" + finalAmount + " has been placed.");
     clearCart();
@@ -102,14 +124,24 @@ function showCanteenNotice() {
 
 function checkComboPrice() {
     let sub = 190;
-    alert("Chef's Special Combo (Chicken Biryani + Fresh Juice)\nSubtotal: ₹" + sub + "\nFinal Price (with 5% GST & 10% Student Discount): ₹" + (sub + sub * 0.05 - sub * 0.10));
+    let total = sub + sub * 0.05 - sub * 0.10;
+    alert("Chef's Special Combo (Chicken Biryani + Fresh Juice)\nSubtotal: ₹" + sub + "\nFinal Price (with 5% GST & 10% Student Discount): ₹" + total);
 }
 
 let specialsModal = document.getElementById("specialsModal");
-function openSpecials() { specialsModal.showModal(); }
-function closeSpecials() { specialsModal.close(); }
+
+function openSpecials() {
+    specialsModal.showModal();
+}
+
+function closeSpecials() {
+    specialsModal.close();
+}
+
 specialsModal.addEventListener("click", function(e) {
-    if (e.target === specialsModal) closeSpecials();
+    if (e.target === specialsModal) {
+        closeSpecials();
+    }
 });
 
 let heroMsg = "Fresh, hygienic, and affordable meals for students & staff. Open daily: 7:30 AM – 8:30 PM.";
@@ -123,3 +155,17 @@ function typeWriter() {
     }
 }
 typeWriter();
+
+if (typeof particlesJS !== "undefined") {
+    particlesJS("particles-js", {
+        particles: {
+            number: { value: 70 },
+            color: { value: "#f97316" },
+            shape: { type: "circle" },
+            opacity: { value: 0.7, random: true },
+            size: { value: 3.5, random: true },
+            line_linked: { enable: false },
+            move: { enable: true, speed: 2.5, direction: "bottom", out_mode: "out" }
+        }
+    });
+}

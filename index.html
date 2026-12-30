@@ -4,17 +4,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RGUKT Campus Canteen</title>
+    <title>SALAAR Campus Canteen</title>
     <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js" defer></script>
     <script src="script.js" defer></script>
 </head>
 
 <body>
+    <div id="particles-js"></div>
 
     <nav class="navbar">
         <div class="brand">
             <img src="assets/gRkO5rI9rC0ooXZ2YrCtp2qjNQE.png" alt="SALAAR" class="brand-logo">
-            <span>Campus Canteen</span>
+        
         </div>
         <div class="features">
             <a href="#home" class="navButton">Home</a>
@@ -25,7 +27,7 @@
     </nav>
 
     <section id="home" class="hero">
-        <h1>RGUKT Campus Canteen</h1>
+        <h1>SALAAR Campus Canteen</h1>
         <p id="heroText"></p>
         <a href="#menu" class="hero-btn">Browse Today's Menu</a>
     </section>
@@ -40,7 +42,7 @@
                     <div class="food-card" data-name="veg fried rice" data-category="veg">
                         <div class="card-media">
                             <img src="assets/veg-fried-rice.jpg" alt="Veg Fried Rice">
-                            <span class="badge veg">Veg</span>
+                            <span class="badge veg" title="Veg" aria-label="Veg"></span>
                         </div>
                         <div class="card-body">
                             <h3>Veg Fried Rice</h3>
@@ -52,7 +54,7 @@
                     <div class="food-card" data-name="chicken biryani" data-category="non-veg">
                         <div class="card-media">
                             <img src="assets/chicken-biryani.jpg" alt="Chicken Biryani">
-                            <span class="badge non-veg">Non-Veg</span>
+                            <span class="badge non-veg" title="Non-Veg" aria-label="Non-Veg"></span>
                         </div>
                         <div class="card-body">
                             <h3>Chicken Biryani</h3>
@@ -64,7 +66,7 @@
                     <div class="food-card" data-name="masala dosa" data-category="veg">
                         <div class="card-media">
                             <img src="assets/masala-dosa.jpg" alt="Masala Dosa">
-                            <span class="badge veg">Veg</span>
+                            <span class="badge veg" title="Veg" aria-label="Veg"></span>
                         </div>
                         <div class="card-body">
                             <h3>Masala Dosa</h3>
@@ -76,7 +78,7 @@
                     <div class="food-card" data-name="grilled sandwich" data-category="veg">
                         <div class="card-media">
                             <img src="assets/grilled-sandwich.jpg" alt="Grilled Sandwich">
-                            <span class="badge veg">Veg</span>
+                            <span class="badge veg" title="Veg" aria-label="Veg"></span>
                         </div>
                         <div class="card-body">
                             <h3>Grilled Sandwich</h3>
@@ -100,7 +102,7 @@
                     <div class="food-card" data-name="egg puff" data-category="non-veg">
                         <div class="card-media">
                             <img src="assets/egg-puff.jpg" alt="Egg Puff">
-                            <span class="badge non-veg">Non-Veg</span>
+                            <span class="badge non-veg" title="Non-Veg" aria-label="Non-Veg"></span>
                         </div>
                         <div class="card-body">
                             <h3>Egg Puff</h3>
@@ -112,7 +114,7 @@
                     <div class="food-card" data-name="samosa" data-category="veg">
                         <div class="card-media">
                             <img src="assets/samosa.jpg" alt="Samosa (2 pcs)">
-                            <span class="badge veg">Veg</span>
+                            <span class="badge veg" title="Veg" aria-label="Veg"></span>
                         </div>
                         <div class="card-body">
                             <h3>Samosa (2 pcs)</h3>
@@ -124,7 +126,7 @@
                     <div class="food-card" data-name="chicken fried rice" data-category="non-veg">
                         <div class="card-media">
                             <img src="assets/chicken-fried-rice.jpg" alt="Chicken Fried Rice">
-                            <span class="badge non-veg">Non-Veg</span>
+                            <span class="badge non-veg" title="Non-Veg" aria-label="Non-Veg"></span>
                         </div>
                         <div class="card-body">
                             <h3>Chicken Fried Rice</h3>
@@ -194,7 +196,7 @@
             <button class="modal-close" onclick="closeSpecials()">✕</button>
         </div>
         <div class="info-box">
-            <p><strong>Canteen:</strong> RGUKT Canteen (Main Block)</p>
+            <p><strong>Canteen:</strong> SALAAR Canteen (Main Block)</p>
             <p><strong>Chef's Special:</strong> Chicken Biryani + Fresh Juice Combo</p>
             <p><strong>Timings:</strong> 7:30 AM – 8:30 PM (Monday to Sunday)</p>
             <p><strong>Student Offer:</strong> Flat 10% Student Discount on all orders!</p>
@@ -204,7 +206,7 @@
     </dialog>
 
     <footer class="footer">
-        <p>RGUKT Campus Canteen &bull; Fresh Food Every Day</p>
+        <p>SALAAR Campus Canteen &bull; Fresh Food Every Day</p>
     </footer>
 
 </body>

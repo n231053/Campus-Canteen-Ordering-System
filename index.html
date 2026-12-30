@@ -1,139 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Campus Canteen Ordering System</title>
+    <title>RGUKT Campus Canteen</title>
     <link rel="stylesheet" href="style.css">
     <script src="script.js" defer></script>
 </head>
+
 <body>
 
     <nav class="navbar">
+        <div class="brand">RGUKT Campus Canteen</div>
         <div class="features">
             <a href="#home" class="navButton">Home</a>
-            <a href="#module1" class="navButton">JavaScript Variables & Scope</a>
-            <a href="#module2" class="navButton">JavaScript Functions</a>
-            <a href="#module3" class="navButton">JavaScript Events</a>
-            <a href="#module4" class="navButton">JavaScript Event Triggers</a>
-            <a href="#module5" class="navButton">JavaScript Popup Boxes</a>
-            <a href="#menu" class="navButton">Food Menu & Shopping Cart</a>
+            <a href="#menu" class="navButton">Menu</a>
+            <a href="#cart" class="navButton">Cart (<span id="navCartCount">0</span>)</a>
+            <a href="#specialsModal" class="navButton" onclick="openSpecials(); return false;">Today's Specials</a>
         </div>
     </nav>
 
-    <h1 id="home" style="color: white;">Campus Canteen Ordering System</h1>
-
-    <section id="module1">
-        <h2> Variables & Scope</h2>
-        <h3>Canteen Details</h3>
-        <p>Canteen Name: RGUKT Canteen</p>
-        <p>Food Item: Egg Puff</p>
-        <p>Price: ₹200</p>
-        <p>Quantity: 10</p>
-        <button onclick="displayCanteen()">Display Canteen Details</button>
-        <button onclick="calculateBill()">Calculate Bill</button>
-        <button onclick="cart()">Display Cart Total</button>
-        <button onclick="exploreScope()">Explore Variable Scope</button>
+    <section id="home" class="hero">
+        <h1>RGUKT Campus Canteen</h1>
+        <p>Fresh, hygienic, and affordable meals for students &amp; staff. Open daily: 7:30 AM – 8:30 PM.</p>
+        <a href="#menu" class="hero-btn">Browse Today's Menu</a>
     </section>
 
-    <section id="module2">
-        <h2> Functions</h2>
-        <button onclick="functionDeclaration()">Execute Function Declaration</button>
-        <button onclick="functionExpression()">Function Expression</button>
-        <button onclick="arrowFunction()">Arrow Function</button>
-        <button onclick="anonymousFunction()">Anonymous Function</button>
-        <button onclick="initializeApp()">IIFE</button>
-    </section>
+    <div class="main-layout">
+        <div class="menu-column">
+            <section id="menu">
+                <h2>Today's Menu</h2>
+                <input type="text" id="searchFood" placeholder="Search food items (e.g. Dosa, Biryani)...">
+                <div class="filter-buttons">
+                    <button class="filter-btn" onclick="filterCategory('all')">All</button>
+                    <button class="filter-btn" onclick="filterCategory('veg')">Veg</button>
+                    <button class="filter-btn" onclick="filterCategory('non-veg')">Non-Veg</button>
+                    <button class="filter-btn" onclick="filterCategory('drinks')">Beverages</button>
+                </div>
 
-    <section id="module3">
-        <h2> Events</h2>
-
-        <h3>Mouse Events</h3>
-        <div id="mouseArea">
-            <h3>Mouse Interaction Area</h3>
-            <p>Click, double-click, move or press your mouse here.</p>
+                <div id="foodList">
+                    <div class="food-card" data-name="veg fried rice" data-category="veg">
+                        <div class="card-media">
+                            <img src="assets/veg-fried-rice.jpg" alt="Veg Fried Rice">
+                            <span class="badge veg">Veg</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Veg Fried Rice</h3>
+                            <p class="desc">Steamed rice tossed with fresh veggies &amp; spices.</p>
+                            <p class="price">₹80</p>
+                            <button onclick="addToCart('Veg Fried Rice', 80)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="food-card" data-name="chicken biryani" data-category="non-veg">
+                        <div class="card-media">
+                            <img src="assets/chicken-biryani.jpg" alt="Chicken Biryani">
+                            <span class="badge non-veg">Non-Veg</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Chicken Biryani</h3>
+                            <p class="desc">Aromatic basmati rice cooked with spiced chicken.</p>
+                            <p class="price">₹150</p>
+                            <button onclick="addToCart('Chicken Biryani', 150)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="food-card" data-name="masala dosa" data-category="veg">
+                        <div class="card-media">
+                            <img src="assets/masala-dosa.jpg" alt="Masala Dosa">
+                            <span class="badge veg">Veg</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Masala Dosa</h3>
+                            <p class="desc">Crispy dosa with spiced potato filling &amp; chutney.</p>
+                            <p class="price">₹60</p>
+                            <button onclick="addToCart('Masala Dosa', 60)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="food-card" data-name="grilled sandwich" data-category="veg">
+                        <div class="card-media">
+                            <img src="assets/grilled-sandwich.jpg" alt="Grilled Sandwich">
+                            <span class="badge veg">Veg</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Grilled Sandwich</h3>
+                            <p class="desc">Toasted bread stuffed with veggies &amp; cheese.</p>
+                            <p class="price">₹50</p>
+                            <button onclick="addToCart('Grilled Sandwich', 50)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="food-card" data-name="fresh juice" data-category="drinks">
+                        <div class="card-media">
+                            <img src="assets/fresh-juice.jpg" alt="Fresh Juice">
+                            <span class="badge drink">Beverage</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Fresh Juice</h3>
+                            <p class="desc">Chilled seasonal fruit juice with no added sugar.</p>
+                            <p class="price">₹40</p>
+                            <button onclick="addToCart('Fresh Juice', 40)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="food-card" data-name="egg puff" data-category="non-veg">
+                        <div class="card-media">
+                            <img src="assets/egg-puff.jpg" alt="Egg Puff">
+                            <span class="badge non-veg">Non-Veg</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Egg Puff</h3>
+                            <p class="desc">Flaky baked puff pastry with masala egg.</p>
+                            <p class="price">₹25</p>
+                            <button onclick="addToCart('Egg Puff', 25)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="food-card" data-name="samosa" data-category="veg">
+                        <div class="card-media">
+                            <img src="assets/samosa.jpg" alt="Samosa (2 pcs)">
+                            <span class="badge veg">Veg</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Samosa (2 pcs)</h3>
+                            <p class="desc">Hot crispy samosas served with mint chutney.</p>
+                            <p class="price">₹20</p>
+                            <button onclick="addToCart('Samosa (2 pcs)', 20)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="food-card" data-name="chicken fried rice" data-category="non-veg">
+                        <div class="card-media">
+                            <img src="assets/chicken-fried-rice.jpg" alt="Chicken Fried Rice">
+                            <span class="badge non-veg">Non-Veg</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Chicken Fried Rice</h3>
+                            <p class="desc">Wok-tossed rice with spiced chicken &amp; fresh veggies.</p>
+                            <p class="price">₹100</p>
+                            <button onclick="addToCart('Chicken Fried Rice', 100)">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="food-card" data-name="filter coffee" data-category="drinks">
+                        <div class="card-media">
+                            <img src="assets/filter-coffee.jpg" alt="Filter Coffee">
+                            <span class="badge drink">Beverage</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Filter Coffee</h3>
+                            <p class="desc">Hot South Indian filter coffee brewed fresh.</p>
+                            <p class="price">₹15</p>
+                            <button onclick="addToCart('Filter Coffee', 15)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
-        <button onclick="testMouseEvents()">Test Mouse Events</button>
 
-        <h3>Keyboard Events</h3>
-        <input type="text" id="keyboardInput" placeholder="Type something here">
-        <button onclick="testKeyboardEvents()">Keyboard Events</button>
+        <aside class="sidebar-column">
+            <section id="cart">
+                <h2>Your Order Tray &amp; Billing</h2>
+                <div id="cartItems">
+                    <p class="empty-msg">Your cart is empty. Add items from the menu above.</p>
+                </div>
 
-        <h3>Form Events</h3>
-        <form id="demoForm">
-            <input type="text" id="customerInput" placeholder="Enter customer name" required>
-            <select id="course" required>
-                <option value="">Select Course</option>
-                <option value="JavaScript">JavaScript</option>
-                <option value="Python">Python</option>
-                <option value="Java">Java</option>
-            </select>
-            <button type="submit">Submit Form</button>
-        </form>
-        <button onclick="testFormEvents()">Form Events</button>
-    </section>
+                <div class="bill-box">
+                    <div class="bill-row">
+                        <span>Subtotal</span>
+                        <span>₹<span id="subtotalAmount">0</span></span>
+                    </div>
+                    <div class="bill-row">
+                        <span>GST (5%)</span>
+                        <span>₹<span id="gstAmount">0</span></span>
+                    </div>
+                    <div class="bill-row">
+                        <span>Student Discount (10%):</span>
+                        <span>-₹<span id="discountAmount">0</span></span>
+                    </div>
+                    <hr class="bill-divider">
+                    <div class="bill-total">
+                        <span>Final Bill</span>
+                        <span>₹<span id="finalAmount">0</span></span>
+                    </div>
+                    <button class="btn-place-order" onclick="placeOrder()">Place Order</button>
+                    <div class="btn-pair">
+                        <button id="cartButton" class="btn-outline">Quick Add Combo</button>
+                        <button class="btn-outline" onclick="clearCart()">Clear Cart</button>
+                    </div>
+                </div>
 
-    <section id="module4">
-        <h2> Event Triggers & Handling</h2>
-        <button onclick="inlineEvent()">Trigger Event</button>
-        <button id="cartButton">Auto Add to Cart</button>
-        <button onclick="removeCartListener()">Remove Event Listener</button>
-        <button onclick="generateCustomEvent()">Generate Custom Event</button>
-    </section>
+                <div id="orderReceipt" class="receipt-box" style="display: none;"></div>
+            </section>
+        </aside>
+    </div>
 
-    <section id="module5">
-        <h2> Popup Boxes</h2>
-        <button onclick="showAlert()">Alert Box</button>
-        <button onclick="confirmOrder()">Confirm Order</button>
-        <button onclick="enterCustomerName()">Enter Customer Name</button>
-        <h3 id="customerResult"></h3>
-    </section>
 
-    <section id="menu">
-        <h2>Food Menu & Shopping Cart</h2>
-        <input type="text" id="searchFood" placeholder="Search food items...">
 
-        <div id="foodList" class="food-grid">
-            <div class="food-card" data-name="veg fried rice">
-                <h3>Veg Fried Rice</h3>
-                <p>Price: ₹80</p>
-                <button onclick="addToCart('Veg Fried Rice', 80)">Add to Cart</button>
-            </div>
-            <div class="food-card" data-name="chicken biryani">
-                <h3>Chicken Biryani</h3>
-                <p>Price: ₹150</p>
-                <button onclick="addToCart('Chicken Biryani', 150)">Add to Cart</button>
-            </div>
-            <div class="food-card" data-name="masala dosa">
-                <h3>Masala Dosa</h3>
-                <p>Price: ₹60</p>
-                <button onclick="addToCart('Masala Dosa', 60)">Add to Cart</button>
-            </div>
-            <div class="food-card" data-name="sandwich">
-                <h3>Sandwich</h3>
-                <p>Price: ₹50</p>
-                <button onclick="addToCart('Sandwich', 50)">Add to Cart</button>
-            </div>
-            <div class="food-card" data-name="fresh juice">
-                <h3>Fresh Juice</h3>
-                <p>Price: ₹40</p>
-                <button onclick="addToCart('Fresh Juice', 40)">Add to Cart</button>
-            </div>
+    <dialog id="specialsModal" class="specials-modal">
+        <div class="modal-header">
+            <h2>Today's Specials &amp; Canteen Info</h2>
+            <button class="modal-close" onclick="closeSpecials()">✕</button>
         </div>
-
-        <h3>Shopping Cart</h3>
-        <div id="cartItems">
-            <p>Your cart is empty.</p>
+        <div class="info-box">
+            <p><strong>Canteen:</strong> RGUKT Canteen (Main Block)</p>
+            <p><strong>Chef's Special:</strong> Chicken Biryani + Fresh Juice Combo</p>
+            <p><strong>Timings:</strong> 7:30 AM – 8:30 PM (Monday to Sunday)</p>
+            <p><strong>Student Offer:</strong> Flat 10% Student Discount on all orders!</p>
         </div>
+        <button onclick="showCanteenNotice()">View Canteen Notice</button>
+        <button onclick="checkComboPrice()">Check Special Combo Price</button>
+    </dialog>
 
-        <div id="billSummary" class="bill-box">
-            <p>Subtotal: ₹<span id="subtotalAmount">0</span></p>
-            <p>GST (5%): ₹<span id="gstAmount">0</span></p>
-            <p>Discount (10%): ₹<span id="discountAmount">0</span></p>
-            <h3>Final Bill: ₹<span id="finalAmount">0</span></h3>
-            <button onclick="placeOrder()">Place Order</button>
-        </div>
-    </section>
+    <footer class="footer">
+        <p>RGUKT Campus Canteen &bull; Fresh Food Every Day</p>
+    </footer>
 
 </body>
+
 </html>

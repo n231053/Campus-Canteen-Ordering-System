@@ -1,22 +1,15 @@
 const CANTEEN_NAME = "RGUKT Campus Canteen";
 let cartList = [];
-let activeCategory = "all";
 
-function filterMenu() {
-    let query = document.getElementById("searchFood").value.toLowerCase();
-    document.querySelectorAll(".food-card").forEach(function(card) {
-        let matchName = card.dataset.name.includes(query);
-        let matchCat = activeCategory === "all" || card.dataset.category === activeCategory;
-        card.style.display = matchName && matchCat ? "block" : "none";
-    });
-}
+document.getElementById("searchFood").addEventListener("input", function() {
+    let query = this.value.toLowerCase();
+    let cards = document.querySelectorAll(".food-card");
 
-document.getElementById("searchFood").addEventListener("input", filterMenu);
-
-function filterCategory(category) {
-    activeCategory = category;
-    filterMenu();
-}
+    for (let i = 0; i < cards.length; i++) {
+        let match = cards[i].dataset.name.includes(query);
+        cards[i].style.display = match ? "block" : "none";
+    }
+});
 
 function addToCart(name, price) {
     let item = cartList.find(function(x) { return x.name === name; });
@@ -52,18 +45,21 @@ function updateCart() {
     if (cartList.length === 0) {
         cartDiv.innerHTML = "<p class='empty-msg'>Your cart is empty. Add items from the menu above.</p>";
     } else {
-        cartDiv.innerHTML = cartList.map(function(item, i) {
+        let html = "";
+        for (let i = 0; i < cartList.length; i++) {
+            let item = cartList[i];
             let itemTotal = item.price * item.quantity;
             subtotal += itemTotal;
             totalItems += item.quantity;
-            return "<div class='cart-row'>" +
+            html += "<div class='cart-row'>" +
                 "<span><strong>" + item.name + "</strong> (₹" + item.price + " × " + item.quantity + ") = ₹" + itemTotal + "</span>" +
                 "<div>" +
                 "<button class='qty-btn' onclick='changeQuantity(" + i + ", -1)'>-</button>" +
                 "<button class='qty-btn' onclick='changeQuantity(" + i + ", 1)'>+</button>" +
                 "<button class='remove-btn' onclick='removeItem(" + i + ")'>Remove</button>" +
                 "</div></div>";
-        }).join("");
+        }
+        cartDiv.innerHTML = html;
     }
 
     let gst = subtotal * 0.05;
@@ -110,17 +106,20 @@ function checkComboPrice() {
 }
 
 let specialsModal = document.getElementById("specialsModal");
-
-function openSpecials() {
-    specialsModal.showModal();
-}
-
-function closeSpecials() {
-    specialsModal.close();
-}
-
-specialsModal.addEventListener("click", function(event) {
-    if (event.target === specialsModal) closeSpecials();
+function openSpecials() { specialsModal.showModal(); }
+function closeSpecials() { specialsModal.close(); }
+specialsModal.addEventListener("click", function(e) {
+    if (e.target === specialsModal) closeSpecials();
 });
 
+let heroMsg = "Fresh, hygienic, and affordable meals for students & staff. Open daily: 7:30 AM – 8:30 PM.";
+let charIndex = 0;
 
+function typeWriter() {
+    if (charIndex < heroMsg.length) {
+        document.getElementById("heroText").textContent += heroMsg.charAt(charIndex);
+        charIndex++;
+        setTimeout(typeWriter, 40);
+    }
+}
+typeWriter();

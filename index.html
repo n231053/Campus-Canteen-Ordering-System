@@ -12,7 +12,10 @@
 <body>
 
     <nav class="navbar">
-        <div class="brand">RGUKT Campus Canteen</div>
+        <div class="brand">
+            <img src="assets/gRkO5rI9rC0ooXZ2YrCtp2qjNQE.png" alt="SALAAR" class="brand-logo">
+            <span>Campus Canteen</span>
+        </div>
         <div class="features">
             <a href="#home" class="navButton">Home</a>
             <a href="#menu" class="navButton">Menu</a>
@@ -23,7 +26,7 @@
 
     <section id="home" class="hero">
         <h1>RGUKT Campus Canteen</h1>
-        <p>Fresh, hygienic, and affordable meals for students &amp; staff. Open daily: 7:30 AM – 8:30 PM.</p>
+        <p id="heroText"></p>
         <a href="#menu" class="hero-btn">Browse Today's Menu</a>
     </section>
 
@@ -32,12 +35,6 @@
             <section id="menu">
                 <h2>Today's Menu</h2>
                 <input type="text" id="searchFood" placeholder="Search food items (e.g. Dosa, Biryani)...">
-                <div class="filter-buttons">
-                    <button class="filter-btn" onclick="filterCategory('all')">All</button>
-                    <button class="filter-btn" onclick="filterCategory('veg')">Veg</button>
-                    <button class="filter-btn" onclick="filterCategory('non-veg')">Non-Veg</button>
-                    <button class="filter-btn" onclick="filterCategory('drinks')">Beverages</button>
-                </div>
 
                 <div id="foodList">
                     <div class="food-card" data-name="veg fried rice" data-category="veg">
